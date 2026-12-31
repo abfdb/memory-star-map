@@ -1,0 +1,71 @@
+{
+  "name": "@local/agents-memory-space",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Open-source, self-hosted knowledge map for local AI coding-agent sessions, with standalone web mode and a DSH plugin entry.",
+  "author": "abfdb",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abfdb/memory-star-map.git"
+  },
+  "homepage": "https://github.com/abfdb/memory-star-map#readme",
+  "bugs": {
+    "url": "https://github.com/abfdb/memory-star-map/issues"
+  },
+  "keywords": [
+    "knowledge-graph",
+    "star-map",
+    "ai-agents",
+    "coding-agents",
+    "local-first",
+    "self-hosted",
+    "dsh",
+    "visualization"
+  ],
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node scripts/standalone.mjs",
+    "deps:check": "node scripts/bootstrap.mjs --check",
+    "setup": "node scripts/bootstrap.mjs",
+    "test": "node --test tests/bootstrap.test.mjs tests/specstory-index.test.mjs tests/standalone.test.mjs",
+    "specstory:index": "node scripts/specstory-index.mjs",
+    "build": "node prototypes/build-layered.mjs && node prototypes/directions/build-directions.mjs",
+    "demo:render": "node scripts/render-demo.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "prototypes/directions/direction-c.html",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

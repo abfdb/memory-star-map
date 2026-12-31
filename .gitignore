@@ -1,0 +1,41 @@
+# Local session archives and environment state.
+/projects/
+/projectless/
+/without-cwd/
+/index.md
+/sessions.csv
+/unavailable.csv
+/prompt-history.md
+/.codex-jsonl-state.json
+/.codex-memory.lock
+/.superpowers/
+/.specstory/
+/.memory-star-map/
+
+# Local tools, dependencies, and credentials.
+/tools/
+/.deps/
+/node_modules/
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+*.p12
+.npmrc
+.netrc
+
+# Generated graph data and built pages. Rebuild from local data.
+/prototypes/data.json
+/prototypes/layered-galaxy.html
+/prototypes/abc-galaxy-prototypes.html
+/prototypes/directions/direction-a.html
+/prototypes/directions/direction-b.html
+/prototypes/directions/direction-c.html
+/prototypes/*.png
+/prototypes/directions/*.png
+
+# OS / editor debris.
+.DS_Store
+Thumbs.db
+*.log

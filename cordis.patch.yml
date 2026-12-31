@@ -1,0 +1,3 @@
+- insert:
+    - id: agents-memory-space
+      name: '@local/agents-memory-space'

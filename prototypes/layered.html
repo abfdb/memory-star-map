@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>记忆星图 · 可下钻双层星系</title>
+  <style>
+__CSS__
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <ellipse cx="24" cy="24" rx="18" ry="7.6" transform="rotate(-25 24 24)" stroke="#C9D8FF" stroke-opacity=".55" stroke-width="1.2"></ellipse>
+            <ellipse cx="24" cy="24" rx="19" ry="6.4" transform="rotate(35 24 24)" stroke="#A7B8FF" stroke-opacity=".35" stroke-width="1"></ellipse>
+            <circle cx="24" cy="24" r="5.5" fill="url(#brandGlow)"></circle>
+            <circle cx="39.5" cy="16" r="2" fill="#FFD27A"></circle>
+            <circle cx="11" cy="32" r="1.6" fill="#B1D8FF"></circle>
+            <circle cx="34" cy="38" r="1.2" fill="#E0B5FF"></circle>
+            <defs>
+              <radialGradient id="brandGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22.5 22.5) rotate(45) scale(7)">
+                <stop stop-color="#fff"></stop>
+                <stop offset=".35" stop-color="#A8C6FF"></stop>
+                <stop offset="1" stop-color="#6E8EFF"></stop>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">记忆星图 <span class="proto-tag">视觉样张</span></div>
+          <div class="brand-sub" id="brandSub">可下钻的双层星系</div>
+        </div>
+      </div>
+      <nav class="layer-nav" id="layerNav" aria-label="星系层级"></nav>
+      <div class="top-actions">
+        <button class="ghost-btn" id="backOverviewBtn" type="button" data-action="back-overview" hidden>返回总览</button>
+        <button class="icon-btn" id="themeToggle" type="button" title="切换主题" aria-label="切换浅色或深色主题"></button>
+      </div>
+    </header>
+
+    <div class="subbar">
+      <label class="search-box" for="searchInput">
+        <span class="search-icon" id="searchIcon" aria-hidden="true"></span>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索星体或对话内容…" aria-label="搜索星体或对话内容">
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
+      </label>
+      <div class="segmented" id="scopeToggle" role="group" aria-label="检索范围"></div>
+      <button class="sort-btn" id="sortToggle" type="button" data-action="toggle-sort">相关度优先 ↓</button>
+      <div class="subbar-spacer"></div>
+      <div class="mode-note" id="modeNote"></div>
+      <button class="ghost-btn" id="refreshBtn" type="button" title="模拟同步刷新">刷新</button>
+    </div>
+
+    <section class="timeline-panel" id="timelinePanel" aria-label="时间轴筛选" hidden>
+      <div class="timeline-toolbar">
+        <span class="timeline-title">时间轴</span>
+        <div class="timeline-presets" id="timelinePresets" role="group" aria-label="快捷时间范围"></div>
+        <div class="timeline-basis" id="timelineBasis" role="group" aria-label="时间基准"></div>
+        <div class="timeline-grains" id="timelineGrain" role="group" aria-label="时间粒度"></div>
+        <button class="timeline-reset" id="timelineReset" type="button" data-action="time-reset">重置</button>
+      </div>
+      <div class="timeline-histogram" id="timelineHistogram" aria-label="时间轴刷选：拖动选择日期范围"></div>
+      <div class="timeline-meta">
+        <label class="timeline-date-label">从 <input id="timelineFrom" type="date" aria-label="开始日期"></label>
+        <label class="timeline-date-label">至 <input id="timelineTo" type="date" aria-label="结束日期"></label>
+        <span class="timeline-summary" id="timelineSummary" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <aside class="panel left-rail" id="leftRail" aria-label="星系与检索">
+        <button class="rail-reopen" id="leftRailReopen" type="button" data-action="toggle-left-rail" aria-controls="leftRailInner" aria-expanded="false" title="展开左侧栏">
+          <span class="rail-reopen-chevron" aria-hidden="true">›</span>
+          <span class="rail-reopen-label" aria-hidden="true">星系</span>
+        </button>
+        <div class="rail-inner" id="leftRailInner"></div>
+      </aside>
+      <section class="stage" id="stage" aria-label="记忆星图">
+        <div class="stage-backdrop" aria-hidden="true"></div>
+        <canvas id="graphCanvas"></canvas>
+        <div class="stage-top">
+          <div class="stage-mode-label" id="stageModeLabel"></div>
+          <div class="stage-mode-desc" id="stageModeDesc"></div>
+        </div>
+        <div class="stage-hud" id="stageHud"></div>
+        <div class="stage-legend" id="stageLegend"></div>
+        <div class="stage-footnote" id="stageFootnote"></div>
+        <div class="canvas-tooltip" id="tooltip" hidden></div>
+      </section>
+      <aside class="panel right-rail" id="rightRail" aria-label="详情">
+        <button class="rail-reopen" id="rightRailReopen" type="button" data-action="toggle-right-rail" aria-controls="rightRailInner" aria-expanded="false" title="展开右侧栏">
+          <span class="rail-reopen-chevron" aria-hidden="true">‹</span>
+          <span class="rail-reopen-label" aria-hidden="true">详情</span>
+        </button>
+        <div class="rail-inner" id="rightRailInner"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="reader-overlay" id="readerOverlay" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.__KG_DATA__ = __DATA__;
+  </script>
+  <script>
+__JS__
+  </script>
+</body>
+</html>

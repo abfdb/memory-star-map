@@ -1,0 +1,11 @@
+{
+  "specstory": {
+    "repository": "https://github.com/specstoryai/getspecstory.git",
+    "ref": "v2.17.0",
+    "commit": "7f45c94839e725957adc67bb4bd6f02fa9ebac0c",
+    "license": "Apache-2.0",
+    "checkout": ".deps/specstory",
+    "sourceDirectory": "specstory-cli",
+    "binaryName": "specstory"
+  }
+}

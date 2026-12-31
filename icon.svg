@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="ams-star-fill" x1="7" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6F0FF"/>
+      <stop offset="0.55" stop-color="#8CB6FF"/>
+      <stop offset="1" stop-color="#4F83D9"/>
+    </linearGradient>
+    <linearGradient id="ams-orbit-stroke" x1="5" y1="9" x2="17" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B58CFF"/>
+      <stop offset="1" stop-color="#5B9DFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 4 20.7 13.3 30 16 20.7 18.7 18 28 15.3 18.7 6 16 15.3 13.3Z" fill="url(#ams-star-fill)"/>
+  <path d="M6.8 12.1C9.1 7.6 13 5 17.7 4.2" fill="none" stroke="url(#ams-orbit-stroke)" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="27.3" cy="27" r="2.1" fill="#FFC857"/>
+  <circle cx="8.5" cy="27.3" r="1.25" fill="#B58CFF"/>
+</svg>

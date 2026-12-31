@@ -1,0 +1,12 @@
+Memory Star Map
+Copyright 2026 The Memory Star Map contributors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+SpecStory CLI is an optional, separately installed open-source dependency
+(Apache-2.0): https://github.com/specstoryai/getspecstory
+Its source code and binaries are not bundled in this repository. If this
+project installs or redistributes a SpecStory build, include the upstream
+license file (`LICENSE.txt` for v2.17.0) and any NOTICE file that the specific
+upstream version provides. SpecStory is a trademark of SpecStory, Inc.; this
+project is not affiliated with or endorsed by SpecStory.

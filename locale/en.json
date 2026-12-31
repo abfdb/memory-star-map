@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory star map",
+    "description": "A local-first memory star map in the DSH sidebar and main panel: realistic starfields, varied galaxy morphology, LOD zoom and deep panning. After enabling, open Memory star map in the sidebar; the interface is currently Chinese. This is the open-source, self-hosted project; local-agent ingestion and automatic graph refresh are being integrated."
+  }
+}
